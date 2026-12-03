@@ -70,7 +70,7 @@ class SolutionTester(ABC):
         -------
         ModuleType: The module containing the solution to the problem set on that day.
         """
-        return importlib.import_module(f"src.{self.day}")
+        return importlib.import_module(f"src.advent_of_code_python.{self.day}")
 
     def file_path(self, file_name: str) -> str:
         """The file path of the data with the associated file name.

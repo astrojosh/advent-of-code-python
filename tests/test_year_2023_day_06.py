@@ -1,10 +1,14 @@
-"""Module for testing the solution to the problem set on day 6."""
+"""Module for testing the solution to the year 2023 problem set on day 6."""
 
 from .solution_tester import SolutionTester
 
 
-class TestDay06(SolutionTester):
-    """Class for testing the solution to the problem set on day 6."""
+class TestYear2023Day06(SolutionTester):
+    """Class for testing the solution to the year 2023 problem set on day 6."""
+
+    @property
+    def year(self) -> str:
+        return "2023"
 
     @property
     def day(self) -> str:
@@ -24,4 +28,4 @@ class TestDay06(SolutionTester):
 
 
 if __name__ == "__main__":
-    TestDay06.display_outputs()
+    TestYear2023Day06.display_outputs()

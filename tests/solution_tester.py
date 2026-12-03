@@ -13,11 +13,14 @@ class SolutionTester(ABC):
 
     Attributes
     ----------
+    year: str
+	The year of the problem.
+
     day: str
         The day of the problem.
 
     module: ModuleType
-        The module containing the solution to the problem set on that day.
+        The module containing the solution to the problem set on that year/day.
 
     example_input_data: str
         The example input data if it is used in both parts of the problem.
@@ -52,6 +55,18 @@ class SolutionTester(ABC):
 
     @property
     @abstractmethod
+    def year(self) -> str:
+        """The year of the problem.
+
+        Abstract method to be defined in implementations of this class.
+
+        Returns
+        -------
+        str: The year of the problem.
+        """
+
+    @property
+    @abstractmethod
     def day(self) -> str:
         """The day of the problem.
 
@@ -64,13 +79,13 @@ class SolutionTester(ABC):
 
     @property
     def module(self) -> ModuleType:
-        """The module containing the solution to the problem set on that day.
+        """The module containing the solution to the problem set on that year/day.
 
         Returns
         -------
-        ModuleType: The module containing the solution to the problem set on that day.
+        ModuleType: The module containing the solution to the problem set on that year/day.
         """
-        return importlib.import_module(f"src.advent_of_code_python.{self.day}")
+        return importlib.import_module(f"src.advent_of_code_python.{self.year}.{self.day}")
 
     def file_path(self, file_name: str) -> str:
         """The file path of the data with the associated file name.
@@ -84,7 +99,7 @@ class SolutionTester(ABC):
         -------
         str: The file path of the data with the associated file name.
         """
-        return f"data/{self.day}/{file_name}.txt"
+        return f"data/{self.year}/{self.day}/{file_name}.txt"
 
     def load_data(self, file_name: str) -> str:
         """Loads in the data from the file.

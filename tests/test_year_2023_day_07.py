@@ -7,7 +7,7 @@ class TestYear2023Day07(SolutionTester):
     """Class for testing the solution to the year 2023 problem set on day 7."""
 
     @property
-    def year(self) -> self:
+    def year(self) -> str:
         return "2023"
 
     @property
